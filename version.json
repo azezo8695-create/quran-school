@@ -1,8 +1,8 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6",
+  "versionCode": 8,
+  "versionName": "1.7",
   "apkUrl": "https://github.com/azezo8695-create/quran-school/releases/download/v1.0/quran-school.apk",
-  "sha256": "e0934eb3f7eb5d99e8c56b39f22b4729342c0f522bb9134a6d8d1f6a3af446f0",
+  "sha256": "30306c3d8eb64d120384619eb39cb47cf1a937acb739681fbcf76b9de53bc0ed",
   "size": 426748,
-  "message": "نسخة أحدث جاهزة، التحديث يتم داخل التطبيق مباشرة"
+  "message": "نسخة v1.7 جاهزة: التسجيل بالبريد بدون كود، والاستعادة بالرابط. التحديث داخل التطبيق مباشرة"
 }
