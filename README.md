@@ -9,9 +9,10 @@
 - إشعار ولي الأمر بالغياب عبر واتساب.
 - نسخة احتياطية: تصدير للبريد الإلكتروني واستيراد واستعادة.
 - اسم المدرسة يضاف من الإعدادات، والرجوع بتحريك الشاشة.
+- التحديث يتم داخل التطبيق مباشرة بشريط تقدم، بدون فتح رابط خارجي.
 
 ## التحميل
 
-[تحميل التطبيق](https://github.com/azezo8695-create/quran-school/releases/download/v1.0/quran-school.apk) — 414460 بايت (حوالي 405KB)
+[تحميل التطبيق](https://github.com/azezo8695-create/quran-school/releases/download/v1.0/quran-school.apk) — 426748 بايت (حوالي 417KB)
 
 صفحة التحميل: https://azezo8695-create.github.io/quran-school/
