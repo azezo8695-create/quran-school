@@ -12,6 +12,6 @@
 
 ## التحميل
 
-[تحميل التطبيق](https://github.com/azezo8695-create/quran-school/releases/download/v1.0/quran-school.apk) — 410364 بايت (حوالي 401KB)
+[تحميل التطبيق](https://github.com/azezo8695-create/quran-school/releases/download/v1.0/quran-school.apk) — 414460 بايت (حوالي 405KB)
 
 صفحة التحميل: https://azezo8695-create.github.io/quran-school/
