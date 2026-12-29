@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>استعادة كلمة المرور — مدرسة التحفيظ</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#f7f5ee;color:#17352c}
+.card{max-width:420px;margin:40px auto;background:#fff;border:1px solid #e7e0c6;border-radius:16px;padding:22px}
+h1{font-size:22px;color:#064e3b}label{display:block;margin:12px 0 4px;font-size:14px}
+input{width:100%;padding:12px;border:1px solid #cfd8d2;border-radius:12px;box-sizing:border-box;font-size:16px}
+button{width:100%;padding:13px;border:0;border-radius:12px;background:#064e3b;color:#fff;font-size:16px;margin-top:14px}
+.msg{padding:12px;border-radius:12px;margin:10px 0;display:none}.err{display:block;background:#fdecea;color:#7a1a14}
+.ok{display:block;background:#e6f4ea;color:#14532d}</style></head><body>
+<div class="card"><h1>تعيين كلمة مرور جديدة</h1><div class="msg" id="m"></div>
+<label>كلمة المرور الجديدة</label><input id="p1" type="password" autocomplete="new-password">
+<label>تأكيد كلمة المرور</label><input id="p2" type="password" autocomplete="new-password">
+<button onclick="save()">حفظ كلمة المرور</button></div>
+<script>
+/* Fill with the school Supabase Project URL + publishable/anon key before
+   publishing. Never put service_role here. Empty = page not yet linked. */
+var SUPABASE={url:"https://yyppnhrgqflddewkkago.supabase.co",anonKey:"sb_publishable_hubjm5nDEdK27iUEoUrSqg_SHNR8hz1"};
+function msg(t,ok){var m=document.getElementById("m");m.className="msg "+(ok?"ok":"err");m.textContent=t}
+function token(){var h=new URLSearchParams(location.hash.slice(1));return h.get("access_token")||""}
+function save(){
+ var p1=document.getElementById("p1").value,p2=document.getElementById("p2").value;
+ if(!SUPABASE.url||!SUPABASE.anonKey){msg("صفحة الاستعادة لسه ما اتربطت بالخادم");return}
+ if(!token()){msg("الرابط غير صالح أو منتهي — اطلب رابط استعادة جديد من التطبيق");return}
+ if(p1.length<6){msg("كلمة المرور 6 أحرف فأكثر");return}
+ if(p1!==p2){msg("كلمتا المرور غير متطابقتين");return}
+ fetch(SUPABASE.url.replace(/\/$/,"")+"/auth/v1/user",{method:"PUT",
+  headers:{"apikey":SUPABASE.anonKey,"Authorization":"Bearer "+token(),"Content-Type":"application/json"},
+  body:JSON.stringify({password:p1})})
+ .then(function(r){if(r.ok)msg("تم تعيين كلمة المرور الجديدة — ادخل التطبيق وسجل دخولك بها",true);
+   else msg("تعذر الحفظ — الرابط قد يكون منتهياً، اطلب رابطاً جديداً")})
+ .catch(function(){msg("تعذر الاتصال، حاول تاني")});
+}
+if(location.hash.indexOf("error")>=0)msg("الرابط منتهي أو مستخدم — اطلب رابط استعادة جديد من التطبيق");
+</script></body></html>
