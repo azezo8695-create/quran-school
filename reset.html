@@ -23,7 +23,7 @@ function save(){
  var p1=document.getElementById("p1").value,p2=document.getElementById("p2").value;
  if(!SUPABASE.url||!SUPABASE.anonKey){msg("صفحة الاستعادة لسه ما اتربطت بالخادم");return}
  if(!token()){msg("الرابط غير صالح أو منتهي — اطلب رابط استعادة جديد من التطبيق");return}
- if(p1.length<6){msg("كلمة المرور 6 أحرف فأكثر");return}
+ if(p1.length<10){msg("كلمة المرور 10 أحرف فأكثر");return}
  if(p1!==p2){msg("كلمتا المرور غير متطابقتين");return}
  fetch(SUPABASE.url.replace(/\/$/,"")+"/auth/v1/user",{method:"PUT",
   headers:{"apikey":SUPABASE.anonKey,"Authorization":"Bearer "+token(),"Content-Type":"application/json"},
